@@ -1,8 +1,10 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "/api",
-  timeout: 60000, // 60s timeout for AI analysis
+  baseURL: import.meta.env.VITE_API_URL
+    ? `${import.meta.env.VITE_API_URL}/api`
+    : "/api",
+  timeout: 60000,
 });
 
 // ---- Settings ----
